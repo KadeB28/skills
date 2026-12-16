@@ -17,6 +17,12 @@
       "source": "./skills/bot-template",
       "description": "Interview the user and fill a template for a bot, routine, or automation before anything is created.",
       "license": "MIT"
+    },
+    {
+      "name": "first-principles",
+      "source": "./skills/first-principles",
+      "description": "Analyze a problem with the user and brainstorm options from checked facts. Does not design a bot.",
+      "license": "MIT"
     }
   ]
 }

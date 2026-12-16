@@ -8,6 +8,7 @@ each one is also a plain `SKILL.md` folder that ChatGPT and Grok can use.
 | --- | --- |
 | [ui-smell-check](skills/ui-smell-check/SKILL.md) | Keeps any UI, from a mockup to a finished app, from looking or reading AI-generated. Includes a scanner for UI source files that needs only Node. |
 | [bot-template](skills/bot-template/SKILL.md) | Turns a request for a bot, routine, or automation into a filled template, and waits for approval before anything is created. |
+| [first-principles](skills/first-principles/SKILL.md) | Analyzes a problem with you and brainstorms options from checked facts. It does not design a bot. |
 
 ## Install in Claude Code
 
@@ -17,10 +18,12 @@ Add this repo once, then install a skill by name:
 /plugin marketplace add KadeB28/skills
 /plugin install ui-smell-check@kade-skills
 /plugin install bot-template@kade-skills
+/plugin install first-principles@kade-skills
 ```
 
 Claude uses a skill when it fits the work. To run one yourself, type
-`/ui-smell-check:ui-smell-check` or `/bot-template:bot-template`.
+`/ui-smell-check:ui-smell-check`, `/bot-template:bot-template`, or
+`/first-principles:first-principles`.
 
 To get the latest version, run these in a terminal and restart Claude Code:
 
@@ -28,6 +31,7 @@ To get the latest version, run these in a terminal and restart Claude Code:
 claude plugin marketplace update kade-skills
 claude plugin update ui-smell-check@kade-skills
 claude plugin update bot-template@kade-skills
+claude plugin update first-principles@kade-skills
 ```
 
 ## Install in ChatGPT
@@ -37,6 +41,7 @@ claude plugin update bot-template@kade-skills
 ```
 $skill-installer install https://github.com/KadeB28/skills/tree/main/skills/ui-smell-check
 $skill-installer install https://github.com/KadeB28/skills/tree/main/skills/bot-template
+$skill-installer install https://github.com/KadeB28/skills/tree/main/skills/first-principles
 ```
 
 **Web.** [Uploading skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
@@ -47,8 +52,9 @@ computer, and choose the skill from the `skills` folder.
 ## Install in Grok
 
 **Grok Build.** Download this repo and copy a skill folder, such as
-`skills/ui-smell-check` or `skills/bot-template`, into `~/.grok/skills/`
-for every project, or `.grok/skills/` inside one project.
+`skills/ui-smell-check`, `skills/bot-template`, or `skills/first-principles`,
+into `~/.grok/skills/` for every project, or `.grok/skills/` inside one
+project.
 
 **Grok app and website.** You can
 [create a skill from a file](https://x.ai/news/grok-skills). Start with the

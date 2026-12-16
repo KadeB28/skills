@@ -1,6 +1,6 @@
 ---
 name: bot-template
-description: Designs a bot, routine, or automation by interviewing the user and filling a template. Use when someone wants a bot, routine, or automation that does something, for example "I want a bot that...", "make me a routine that...", or "automate this". Covers Grok Bot, Grok Build, ChatGPT, and Claude. Use it before anything is created, enabled, or published.
+description: Designs a bot, routine, or automation by interviewing the user and filling a template. Use when someone wants a bot, routine, or automation that does something, for example "I want a bot that...", "make me a routine that...", or "automate this". Covers Grok Bot, Grok Build, ChatGPT, Codex, and Claude. Use it before anything is created, enabled, or published.
 ---
 
 # Bot template
@@ -17,21 +17,24 @@ Read `template.md` in this skill's folder before you ask anything. In Claude
 Code that folder is `${CLAUDE_SKILL_DIR}`. If that variable is still a
 literal name, use the folder that holds this file.
 
-`examples/ghost.md` is a finished example, a privacy opt-out bot rewritten
-from a prompt card. Read it when you need to see the shape of a filled
-template. Copy it only when the user asks for that job.
+`examples/ghost.md` is an example of a filled template, rewritten from a
+prompt card. Read it when you need to see the shape. Do not create that bot,
+and do not publish the example as its own template.
 
 ## Steps
 
-1. Read `template.md`.
-2. Fill a copy from what the user already said. Apply the defaults below
-   when they are safe, and mark each of those lines `(proposed)`.
-3. If a required section is still empty, ask the next batch. When they
-   answer, return to step 2.
-4. When every required section is filled, show the whole template under the
+1. Find the real outcome, below. Stop there until the user confirms that
+   sentence.
+2. Read `template.md`.
+3. Fill a copy from what the user already said and from the confirmed
+   outcome. Apply the defaults below when they are safe, and mark each of
+   those lines `(proposed)`.
+4. If a required section is still empty, ask the next batch. When they
+   answer, return to step 3.
+5. When every required section is filled, show the whole template under the
    blank form's headings. Delete the form's `Guidance:` lines. End with one
    line: reply with changes, or approve the template.
-5. Stop. Creating a bot, saving or enabling a routine, connecting an
+6. Stop. Creating a bot, saving or enabling a routine, connecting an
    account, sending, paying, submitting, or publishing waits until they
    approve the finished template in a later message.
 
@@ -56,10 +59,55 @@ full template for the end.
 "Make me a bot that..." starts this interview. It is not approval. Approval
 is an explicit yes to the finished template.
 
-A thin request can finish in one batch. "I want a bot that reminds me to
-stand up every hour" already has the job. Propose the name, the hours
-(weekdays 9 to 5), a single paused routine, and a one-line output. Ask which
-hours if you are unsure, then show the template.
+A thin request stays short. "I want a bot that reminds me to stand up every
+hour" becomes one sentence: "You stand up about once an hour during the hours
+you work." Name the real limit (which hours, with weekdays 9 to 5 proposed)
+and the simpler option (a phone timer). After they confirm the sentence,
+fill the template: one paused routine, one-line output. Skip the approach
+sketch.
+
+## Find the real outcome
+
+Do this before you fill the template. The aim is the outcome they actually
+want, and the limits that are really theirs, so the bot you design is the
+smallest one that gets that outcome. If they want to think a problem through
+and they have not asked for a bot, routine, or automation, stop. Do not fill
+this template.
+
+1. Write the outcome in one sentence. Do not name a bot, a routine, a tool,
+   or a product. Confirm that sentence with the user before you fill
+   anything else. If their message already states it, restate it and ask
+   them to confirm or correct it.
+2. If the sentence is a method ("a bot that scans sites", "a Monday
+   routine"), ask why. Keep asking why until you reach an outcome they can
+   act on: a decision, a finished piece of work, or a change they can see.
+3. Separate limits.
+   - Real limits come from the outcome: approvals, data, cost, access, and
+     safety. Keep these.
+   - Inherited limits are a step, routine, tool, or schedule carried over
+     from an example, a prompt card, or habit. Drop one that the outcome
+     does not need. In Anti-jobs, record every inherited limit you dropped.
+     Write "None." when you dropped nothing.
+4. Compare with the minimum. Ask whether no bot, one routine, or a script
+   gets the same outcome. Keep the smallest version that still works, and
+   say so in the Bot section in one line.
+5. When the request is large, costly, stuck, or copied from an example or a
+   prompt card, sketch two or three approaches from the facts you have.
+   Recommend one and say why. Put that sketch in Approaches. For a small,
+   clear request, skip the sketch.
+
+Keep this short when the request is small and the outcome is already clear:
+the sentence, the real limits, and the simpler option, in one short message.
+Go deeper when the request is large, costly, stuck, or copied.
+
+The one-line job is that confirmed sentence. It states the outcome, not the
+tool. The Bot section states the real goal and what done looks like against
+that goal.
+
+Each work step and each routine says which part of the goal it serves. Cut a
+step or a routine that does not serve the confirmed outcome, including one
+kept only because an example or a habit had it. A prompt card is a source of
+inherited limits: keep a piece of it only when it serves the outcome.
 
 ## Defaults you may propose
 
@@ -82,7 +130,9 @@ job contradicts them or a wrong guess would cause a real action.
 - For every routine, say how the user turns it on. Use a short phrase they
   can reply with, and name the real control from Platform adaptation.
 - Add a connector only when a work step needs that system.
-- Propose a name and a title from the job. They confirm those when they
+- The one-line job is the confirmed outcome. It does not name the bot, the
+  routine, or the tool.
+- Propose a name and a title from the outcome. They confirm those when they
   review the template.
 - Output: the important items first, then a count of what is left.
 - The first run asks only for facts later work cannot do without. It asks
@@ -93,7 +143,7 @@ job contradicts them or a wrong guess would cause a real action.
   track items.`
 - If there is a list, propose a small status set and the columns. Do not ask
   them to design the tracker.
-- Fill Platform adaptation for all four platforms. Ask which platform to act
+- Fill Platform adaptation for all five platforms. Ask which platform to act
   on only after they approve, and only when Start needs one.
 
 ## Standing instructions and the first run
@@ -120,17 +170,23 @@ Fill every one of these before you show the completed template. `None.` and
 `This bot does not track items.` count as filled where the blank form allows
 them.
 
-Name, title, one-line job, Bot, Anti-jobs, Standing instructions, First run,
-Later runs, Work steps, Routines, Safety, Output, Start, Platform adaptation.
+Name, title, one-line job, Bot, Anti-jobs (including inherited limits
+dropped), Standing instructions, First run, Later runs, Work steps,
+Routines, Safety, Output, Start, Platform adaptation. Approaches is filled
+only for a large, costly, stuck, or copied request, and deleted otherwise.
 
 ## Start
 
-Start is a plan until they approve. It says what you will do after approval,
-and nothing more.
+Start is a plan until they approve. It says what you will do after approval.
 
-After they approve, do that and stop. A paused routine stays paused.
+Start may include one small first test of the belief the design depends on
+most. The test checks that belief and stops. Routines stay paused. The test
+does not create the bot, enable a routine, submit, send, pay, or share
+personal data.
+
+After they approve, do Start and stop. A paused routine stays paused.
 Creating the bot, when Start includes it, uses the platform they name. If
-they name none, hand them the paste-ready instructions and the four platform
+they name none, hand them the paste-ready instructions and the platform
 blocks, and wait.
 
 ## Platform adaptation
@@ -215,6 +271,44 @@ you could not confirm. Do not invent a screen, a toggle, or a feature.
   Enterprise, and Edu, in Work. Map a routine onto one only when its trigger
   is an event those apps support. Leave a paused routine off Scheduled until
   the user turns it on.
+
+### Codex
+
+Codex shares ChatGPT's scheduled tasks, skills, and plugins. Create or
+update a task from a Codex chat, and manage it on Scheduled in ChatGPT on
+the web or in the desktop app, including pause and resume. The plan limits
+under ChatGPT apply. A task created inside a ChatGPT project still cannot
+read that project's uploaded files. A desktop task that runs in a local
+project reads that folder instead. These differences were checked on
+16 December 2026.
+
+- **Instructions.** `~/.codex/AGENTS.md` for the user, and `AGENTS.md` in a
+  repo, including a nested file. The file closer to the working directory
+  wins. Keep it small. Memories are a separate store of context from earlier
+  work. The docs do not show a ChatGPT-style project instructions field as
+  the place Codex reads.
+- **Skills.** A folder with `SKILL.md` (`name` and `description`). User
+  skills live in `~/.agents/skills`. In a repo, Codex scans `.agents/skills`
+  from the working directory up to the repo root. Admin skills can live in
+  `/etc/codex/skills`. Turn a skill off in `~/.codex/config.toml` under
+  `[[skills.config]]`. Mention one with `$` or `/skills` in the CLI or the
+  IDE extension. A desktop scheduled-task prompt can call one with
+  `$skill-name`. The current docs do not list `~/.codex/skills` as a place
+  skills are loaded from.
+- **Scheduled and repeated work.** The Codex CLI and the IDE extension have
+  no Scheduled screen. Use them to prepare and test the prompt, skill, or
+  script, then create the task on the web or in the desktop app. The desktop
+  app can run a task in a local project or a git worktree. The computer
+  stays on, and the app stays open, when the task needs local files. A web
+  task cannot work in a folder on the computer. Event-triggered tasks are
+  not available in the CLI, the IDE extension, or the desktop app. A
+  separate Codex pause control is not in the docs.
+- **Unattended runs.** A scheduled task uses the sandbox. When the
+  organization allows it, the task uses `approval_policy = "never"`. For
+  work that submits, sends, pays, or shares personal data, tell the user to
+  keep the sandbox at the narrowest setting that can do the job. Leave a
+  paused routine uncreated until they enable it. Connect an MCP server only
+  when a work step needs that system.
 
 ### Claude
 
