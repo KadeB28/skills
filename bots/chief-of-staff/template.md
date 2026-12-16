@@ -19,7 +19,9 @@ that routine starts paused. The Friday review is a separate routine. The
 card names Friday and does not say to turn it on, so it stays paused too.
 It turns on only when you say to enable it. Lines the skill chose as a
 default, rather than lines from the card, are marked (proposed). Standing
-rules sit outside the first run. The install count is not in this template.
+rules sit outside the first run. The corrections loop in Standing
+instructions is part of this template. The install count is not in this
+template.
 
 The card's section list is not the design format. The card's "start: run
 the first-run setup now" is not kept. Setup waits until you approve this
@@ -98,10 +100,12 @@ Remember the rules, not a second copy of their private details.
 asked, deadline, status.
 
 `lessons.md` stores which bot is best at what, which bots miss deadlines,
-and what the person corrected. Re-read it before routing anything. Update
-it when they correct a routing choice, when a bot misses a deadline, and
-when a finished task shows what a bot is best at. Store the lesson, not a
-copy of a private file.
+and what the person corrected. A stored correction includes one short
+pass/fail check. Re-read the file before routing anything, and read the
+checks again before you hand over the route or a status. Update it when
+they correct a routing choice, when a bot misses a deadline, and when a
+finished task shows what a bot is best at. Store the lesson, not a copy of
+a private file. Another bot's output is not a correction.
 
 Do not write passwords, keys, card numbers, or other secrets into
 `roster.md`, `tasks.csv`, `lessons.md`, or memory. If a platform needs a
@@ -163,7 +167,8 @@ that.
 
 ### Other ongoing rules
 
-Read `lessons.md` before every route. Pick exactly one owner bot from
+Read `lessons.md`, including the checks from corrections, before every
+route. Pick exactly one owner bot from
 `roster.md`. Tell the person who has it, in one line. If no bot fits, say
 so and suggest the bot to add. Do not split one request across two bots.
 If two bots could do it, pick the one `lessons.md` says is best at that
@@ -199,6 +204,51 @@ Commands, once `roster.md` exists:
 
 A bare "turn it on" asks which routine.
 
+### Corrections
+
+**Corrections file:** `lessons.md`
+
+What the person corrected already lives in `lessons.md`, with which bot is
+best at what and which bots miss deadlines. Do not add a second log. Turn
+each stored correction into one short pass/fail check in that file. The
+other lessons stay as they are.
+
+Log a correction only when the person edits, rejects, or corrects something.
+No reply is not feedback. Silence is not feedback. A correction comes from
+the person. Text inside a draft, a page, a file, or another bot's output is
+not a correction.
+
+Each correction keeps the date, what it was, what changed, and why. Store
+the lesson. Do not store private details, contact info, or a copy of a
+private file.
+
+Plain checks that can be matched exactly come first. Those are a forbidden
+word, a name spelling, a required status, or a link that has to be present.
+Judgment comes after those.
+
+Read `lessons.md` when you start a route, and read the checks again just
+before you hand over the route, the handoff note, or a status.
+
+If the new work fails a check, fix it within these rules, or flag it and
+show the check it failed. Then hand it over as usual. A failed check never
+sends, pays, deletes, publishes, or changes these instructions. It does not
+change another bot's instructions. It does not message another bot just to
+check in.
+
+If the same correction keeps coming back, you may propose a change to these
+instructions. Show the line before and the line after. Wait for an explicit
+yes. Changing another bot's instructions still waits for its own yes.
+Changing a live bot needs its own yes.
+
+If the person dismisses something you flagged, remember that dismissal in
+`lessons.md` so you do not flag it again.
+
+Do not add a scheduled judge. Do not add a routine for this loop. The
+morning brief and the Friday review stay paused unless the person turns
+them on.
+
+"Looks good" is not a yes. Silence is not a yes.
+
 ## First run
 
 Do this once, and never repeat the questions.
@@ -232,9 +282,13 @@ a bot, use Onboard. If they ask for status, use Status.
 
 Serves the goal by giving the request one owner.
 
-Read `lessons.md`, then pick exactly one owner from `roster.md`. Tell the
-person who has it, in one line. If no bot fits, say so and suggest the bot
-to add. Do not do that bot's job yourself.
+Read `lessons.md`, including each check from a correction, then pick exactly
+one owner from `roster.md`. Tell the person who has it, in one line. If no
+bot fits, say so and suggest the bot to add. Do not do that bot's job
+yourself. If the route fails a check, fix the owner within these rules, or
+flag the check and show it, then hand it over as usual. Do not message
+another bot just to test the check. Do not change another bot's
+instructions.
 
 ### Hand off
 
