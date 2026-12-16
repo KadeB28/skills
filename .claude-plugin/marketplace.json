@@ -1,0 +1,16 @@
+{
+  "name": "kade-skills",
+  "description": "Skills for Claude Code by KadeB28.",
+  "owner": {
+    "name": "KadeB28",
+    "url": "https://github.com/KadeB28"
+  },
+  "plugins": [
+    {
+      "name": "ui-smell-check",
+      "source": "./skills/ui-smell-check",
+      "description": "Keep screens from looking or reading AI-generated.",
+      "license": "MIT"
+    }
+  ]
+}
