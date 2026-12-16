@@ -23,6 +23,12 @@
       "source": "./skills/first-principles",
       "description": "Analyze a problem with the user and brainstorm options from checked facts. Does not design a bot.",
       "license": "MIT"
+    },
+    {
+      "name": "launch-security-check",
+      "source": "./skills/launch-security-check",
+      "description": "Audit an app's own code for the holes strangers try first, before a launch or release.",
+      "license": "MIT"
     }
   ]
 }
