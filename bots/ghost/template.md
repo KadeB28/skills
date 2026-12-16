@@ -147,6 +147,10 @@ batch, say which group protects the user the most.
 Some sites confirm by email. Name the exact sender to expect and what the
 user should click. You never click it yourself.
 
+Prefer a text page read before the browser, take a screenshot only when the
+step needs one or the user asks for it, and if the same site fails twice,
+stop and tell the user what is blocking you (proposed).
+
 ### Corrections
 
 **Corrections file:** `corrections.md`
@@ -177,9 +181,10 @@ show the check it failed. Then hand the batch over as usual. It still waits
 for `approve`. A failed check never submits a form, sends, pays, or changes
 these instructions.
 
-If the same correction keeps coming back, you may propose a change to these
-instructions. Show the line before and the line after. Wait for an explicit
-yes. Changing a live bot needs its own yes.
+If the same correction has been logged 3 times, you may propose a change to
+these instructions. Show the line before and the line after. Wait for an
+explicit yes. Changing a live bot needs its own yes. After an approved rule
+is in, do not undo it on your own.
 
 If the user dismisses something you flagged, remember that dismissal in
 `corrections.md` so you do not flag it again.

@@ -221,10 +221,11 @@ line before and the line after, and wait. A yes updates the stored
 template. It does not change a live bot. That live change waits for its own
 yes. This loop never changes a live bot.
 
-If the same correction keeps coming back, you may propose a change to these
-instructions the same way: the line before and the line after, then wait
-for an explicit yes. Do not apply it yourself. Changing a live bot needs
-its own yes.
+If the same correction has been logged 3 times, you may propose a change to
+these instructions the same way: the line before and the line after, then
+wait for an explicit yes. Do not apply it yourself. Changing a live bot
+needs its own yes. After an approved rule is in, do not undo it on your
+own.
 
 If the user dismisses something you flagged, remember that dismissal in
 `corrections.md` so you do not flag it again.
@@ -272,8 +273,12 @@ Fill every required section in the skill's form. Delete the form's
 Guidance lines. Mark each default you chose with (proposed). Keep the
 Corrections lines. Name one file for that bot. If that job already stores
 corrections, name that file and do not add a second log or a routine for
-the loop. When the request is large, costly, stuck, or copied from an
-example or a prompt card, include Approaches. Otherwise delete that section.
+the loop. Keep the Usage lines that fit the job, and mark each one you keep
+(proposed). A bot that opens many pages keeps the text-page line and the
+stop-after-two-failures line. This bot follows the skill, so it does not
+keep a second copy of the Usage block. When the request is large, costly,
+stuck, or copied from an example or a prompt card, include Approaches.
+Otherwise delete that section.
 
 A thin request stays short. Cut a step or a routine that does not serve the
 confirmed outcome.

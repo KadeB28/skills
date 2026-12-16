@@ -131,7 +131,13 @@ job contradicts them or a wrong guess would cause a real action.
 - A new routine starts paused. Mark it enabled only when they said to enable
   it, to turn it on, or to create it already running. A schedule on its own
   ("every Sunday") sets when it would run. It does not turn the routine on.
-  When you mark one enabled, add the reason in the template.
+  When you mark one enabled, add the reason in the template. When you
+  propose a routine, propose the slowest schedule that still does the job.
+  When the job only waits for something to happen, propose an event trigger.
+- Keep the Usage starter lines that fit the job, and mark each one you keep
+  (proposed). A bot that opens many pages keeps the text-page line and the
+  stop-after-two-failures line, and those two can be one line. A bot that
+  already follows this skill does not need its own copy of the block.
 - For every routine, say how the user turns it on. Use a short phrase they
   can reply with, and name the real control from Platform adaptation.
 - Add a connector only when a work step needs that system.
@@ -154,10 +160,10 @@ job contradicts them or a wrong guess would cause a real action.
 ## Standing instructions and the first run
 
 Standing instructions apply on every run: voice, data handling, approval
-gates, tracking, corrections, output, and the other ongoing rules. Safety
-and Output are standing rules too. They have their own sections so the
-first run does not absorb them. Corrections stays inside Standing
-instructions.
+gates, tracking, usage, corrections, output, and the other ongoing rules.
+Safety and Output are standing rules too. They have their own sections so
+the first run does not absorb them. Usage and Corrections stay inside
+Standing instructions.
 
 The first run is one-time setup: the questions, the files created once, and
 a short tour of the commands. Later runs must not repeat it.
@@ -168,7 +174,33 @@ Routines.
 
 Each routine records the trigger or schedule, what it does, what happens
 when nothing changed, whether it starts paused or enabled, and how the user
-turns it on.
+turns it on. When you propose a routine, propose the slowest schedule that
+still does the job. When the job only waits for something to happen,
+propose an event trigger. A new routine still starts paused.
+
+## Usage
+
+The starter lines are in `template.md`, under Standing instructions, in
+Usage. The blank form carries the full block, so a new template inherits
+it. They are defaults. Mark each line you keep (proposed).
+
+An existing template adds a Usage line only where that work would otherwise
+miss it. A bot that opens many pages keeps the text-page line and the
+stop-after-two-failures line, and those two can be one line. A bot that
+already follows this skill does not need its own copy of the block. A line
+the job does not need, or that the template already covers, stays out.
+
+The lines are:
+
+- If the same step fails twice, stop and tell the user what is blocking
+  you. Do not keep retrying.
+- Use a connected app, or a text page read, before the browser. Take a
+  screenshot only when the step needs one or the user asks for it.
+- Give the finished result. Do not send progress messages on short tasks.
+- Do not start helper bots for small tasks you can finish yourself. In a
+  group chat, reply only if you own the job or the user mentions you, and
+  do not reply when you have nothing new to add.
+- If something you need is missing, ask once.
 
 ## Corrections
 
@@ -207,9 +239,10 @@ flag it and show the check it failed. Then hand it over as usual. A failed
 check never sends, posts, submits, uploads, or changes the bot's
 instructions.
 
-If the same correction keeps coming back, the bot may propose a change to
-its instructions. Show the line before and the line after. Wait for an
-explicit yes. Changing a live bot needs its own yes.
+If the same correction has been logged 3 times, the bot may propose a
+change to its instructions. Show the line before and the line after. Wait
+for an explicit yes. Changing a live bot needs its own yes. After an
+approved rule is in, the bot does not undo it on its own.
 
 If the user dismisses something the bot flagged, remember that dismissal so
 it is not flagged again.
@@ -226,8 +259,9 @@ Fill every one of these before you show the completed template. `None.` and
 them.
 
 Name, title, one-line job, Bot, Anti-jobs (including inherited limits
-dropped), Standing instructions (including Corrections), First run, Later
-runs, Work steps, Routines, Safety, Output, Start, Platform adaptation.
+dropped), Standing instructions (including Corrections, and Usage where it
+fits), First run, Later runs, Work steps, Routines, Safety, Output, Start,
+Platform adaptation.
 Approaches is filled only for a large, costly, stuck, or copied request,
 and deleted otherwise.
 

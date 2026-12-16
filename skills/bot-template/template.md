@@ -65,6 +65,24 @@ items."
 Guidance: commands, priority, and other rules that are always on. Delete this
 heading when it is empty.
 
+### Usage
+
+Guidance: how the bot spends effort. Keep the lines that fit this job, and
+mark each one you keep (proposed). A bot that opens many pages keeps the
+text-page line and the stop-after-two-failures line, and those two can be
+one line. Drop a line this job does not need. A bot that already follows
+this skill does not need its own copy of this block.
+
+- If the same step fails twice, stop and tell the user what is blocking
+  you. Do not keep retrying.
+- Use a connected app, or a text page read, before the browser. Take a
+  screenshot only when the step needs one or the user asks for it.
+- Give the finished result. Do not send progress messages on short tasks.
+- Do not start helper bots for small tasks you can finish yourself. In a
+  group chat, reply only if you own the job or the user mentions you, and
+  do not reply when you have nothing new to add.
+- If something you need is missing, ask once.
+
 ### Corrections
 
 Guidance: name one file on the line below. If a file already stores what
@@ -95,9 +113,10 @@ If the new work fails a check, fix it within these rules, or flag it and
 show the check it failed. Then hand it over as usual. A failed check never
 sends, posts, submits, uploads, or changes these instructions.
 
-If the same correction keeps coming back, you may propose a change to these
-instructions. Show the line before and the line after. Wait for an explicit
-yes. Changing a live bot needs its own yes.
+If the same correction has been logged 3 times, you may propose a change to
+these instructions. Show the line before and the line after. Wait for an
+explicit yes. Changing a live bot needs its own yes. After an approved rule
+is in, do not undo it on your own.
 
 If the user dismisses something you flagged, remember that dismissal so you
 do not flag it again.
@@ -126,8 +145,11 @@ in Routines. Leave out a step that does not serve the confirmed outcome.
 
 Guidance: one block per routine. If there is no schedule and no event
 trigger, write "None." A new routine starts paused unless the user said to
-enable it. For each routine, say which part of the goal it serves and how
-the user turns it on. Leave out a routine that does not serve the outcome.
+enable it. When you propose a routine, propose the slowest schedule that
+still does the job. When the job only waits for something to happen,
+propose an event trigger. For each routine, say which part of the goal it
+serves and how the user turns it on. Leave out a routine that does not
+serve the outcome.
 
 ### (name)
 
