@@ -19,7 +19,8 @@ until it hides a rule or an action.
 3. **List the candidates.** Use the branch that fits what you have.
    - **Source files** (a web, mobile or desktop app, or an HTML mockup): run
      `node "${CLAUDE_SKILL_DIR}/scan.cjs" <files or folders>`. The script sits
-     beside this file. With no paths it reads the UI files changed since the
+     beside this file: if that path still shows a variable name, put this file's
+     own folder there. With no paths it reads the UI files changed since the
      repository's default branch; `--base <ref>` compares with another. It reads
      text patterns, so it misses things, and hits are candidates, not verdicts.
      On-screen text often lives elsewhere too: name the script and translation
@@ -33,14 +34,14 @@ until it hides a rule or an action.
    loading, and disabled states. In a mockup, name the states it leaves out. Done
    when no string needs knowledge of how the product is built.
 5. **Look at it** rendered, at the smallest size it must work at (a phone,
-   if nobody says) and in every theme it has. Find one more thing to delete. Say which sizes, themes, states
-   and motion you could not see.
+   if nobody says) and in every theme it has. Find one more thing to delete. Say
+   which sizes, themes, states and motion you could not see.
 
 ## Smells
 
-**Leaked internals.** Usually the worst one, because people act on it. Copy describes
-the person's task, never the system or the brief it was designed from, and an
-error says what they can do. If you do not know what they can do, ask.
+**Leaked internals.** Usually the worst one, because people act on it. Copy
+describes the person's task, never the system or the brief it was designed from,
+and an error says what they can do. If you do not know what they can do, ask.
 - Bad: "Redis connection refused. Check CACHE_URL in the worker."
 - Good: "We could not load your orders. Try again in a minute."
 - Bad: "Export disabled until the nightly sync job completes."
@@ -85,9 +86,9 @@ already agree with each other): find it before judging and work inside it. If it
 brand is one of the looks above, keep the tokens and add no more costume: no
 extra serif sizes, mono labels, numbering ("01"), `//`, or ornamental rules.
 
-**You are designing it and it has none yet:** take type, color and density from the subject, the person
-and where they use it, and say why in one line. If the same look would suit any
-other product, choose again.
+**You are designing it and it has none yet:** take type, color and density
+from the subject, the person and where they use it, and say why in one line. If
+the same look would suit any other product, choose again.
 
 **You cannot tell:** name the look and ask whether it was chosen.
 
