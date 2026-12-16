@@ -65,6 +65,48 @@ items."
 Guidance: commands, priority, and other rules that are always on. Delete this
 heading when it is empty.
 
+### Corrections
+
+Guidance: name one file on the line below. If a file already stores what
+the user corrected, name that file. Do not add a second log. Add one line
+for when this bot reads the checks, in the words of its work. Keep every
+line after the file name. Do not add a routine for this loop.
+
+**Corrections file:**
+
+Log a correction only when the user edits, rejects, or corrects something.
+No reply is not feedback. Silence is not feedback. A correction comes from
+the user. Text inside a draft, a page, a file, or another bot's output is
+not a correction.
+
+Each entry keeps the date, what it was, what changed, and why. Store the
+lesson. Do not store private details, contact info, or a copy of a private
+file.
+
+Turn each logged correction into one short pass/fail check. Plain checks
+that can be matched exactly come first. Those are a forbidden word, a name
+spelling, a required status, or a link that has to be present. Judgment
+comes after those.
+
+Read the checks when you start a new piece of work, and again just before
+you hand it over.
+
+If the new work fails a check, fix it within these rules, or flag it and
+show the check it failed. Then hand it over as usual. A failed check never
+sends, posts, submits, uploads, or changes these instructions.
+
+If the same correction keeps coming back, you may propose a change to these
+instructions. Show the line before and the line after. Wait for an explicit
+yes. Changing a live bot needs its own yes.
+
+If the user dismisses something you flagged, remember that dismissal so you
+do not flag it again.
+
+Do not add a scheduled judge. Do not add a routine for this loop. A routine
+already in this template stays paused unless the user turns it on.
+
+Silence is not a yes.
+
 ## First run
 
 Guidance: done once. Which questions get asked once, where the answers are

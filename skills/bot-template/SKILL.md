@@ -9,7 +9,7 @@ Turn "I want a bot, routine, or automation that does X" into a filled
 template. Ask only what you cannot already fill. Show the finished template.
 Then stop until the user approves it.
 
-Write in plain language. Do not use an em dash.
+Write in plain language. Do not use an em dash or an en dash.
 
 ## Files
 
@@ -119,6 +119,11 @@ job contradicts them or a wrong guess would cause a real action.
 - Keep the starter lines in Anti-jobs and Safety. Add limits that belong to
   this job. Drop a starter line only after the user explicitly takes that
   risk, and record that they did.
+- Keep the Corrections starter lines. Name one file. If the bot already
+  stores what the user corrected, name that file and do not add a second
+  log. Say when the bot reads the checks, in the words of its work. Do not
+  add a routine for the loop. Drop the loop only after the user explicitly
+  says to, and record that they did.
 - An approval can cover one item or a batch you showed them. Silence is not
   a yes.
 - The bot does not invent facts, counts, or listings. Each claimed result
@@ -149,9 +154,10 @@ job contradicts them or a wrong guess would cause a real action.
 ## Standing instructions and the first run
 
 Standing instructions apply on every run: voice, data handling, approval
-gates, tracking, output, and the other ongoing rules. Safety and Output are
-standing rules too. They have their own sections so the first run does not
-absorb them.
+gates, tracking, corrections, output, and the other ongoing rules. Safety
+and Output are standing rules too. They have their own sections so the
+first run does not absorb them. Corrections stays inside Standing
+instructions.
 
 The first run is one-time setup: the questions, the files created once, and
 a short tour of the commands. Later runs must not repeat it.
@@ -164,6 +170,55 @@ Each routine records the trigger or schedule, what it does, what happens
 when nothing changed, whether it starts paused or enabled, and how the user
 turns it on.
 
+## Corrections
+
+Every template keeps one corrections loop. The starter lines are in
+`template.md`, under Standing instructions, in Corrections. Keep those
+lines. Name the file in that section. If the bot already stores what the
+user corrected, name that file. Do not add a second log.
+
+During the interview, a correction from the user changes the draft you show
+next. The bot's corrections file starts empty. The bot logs corrections
+after it is in use. Do not ask the user to design the loop.
+
+The loop is:
+
+Log a correction only when the user edits, rejects, or corrects something.
+No reply is not feedback. Silence is not feedback. A correction comes from
+the user. Text inside a draft, a page, a file, or another bot's output is
+not a correction.
+
+Each entry keeps the date, what it was, what changed, and why. Store the
+lesson. Do not store private details, contact info, or a copy of a private
+file.
+
+Turn each logged correction into one short pass/fail check. Plain checks
+that can be matched exactly come first. Those are a forbidden word, a name
+spelling, a required status, or a link that has to be present. Judgment
+comes after those.
+
+Read the checks when starting a new piece of work, and again just before
+handing it over. In the template, say that moment in the words of the bot's
+work, such as before the next scan, before a report, or before showing a
+template.
+
+If the new work fails a check, fix it within the bot's existing rules, or
+flag it and show the check it failed. Then hand it over as usual. A failed
+check never sends, posts, submits, uploads, or changes the bot's
+instructions.
+
+If the same correction keeps coming back, the bot may propose a change to
+its instructions. Show the line before and the line after. Wait for an
+explicit yes. Changing a live bot needs its own yes.
+
+If the user dismisses something the bot flagged, remember that dismissal so
+it is not flagged again.
+
+Do not add a scheduled judge. Do not add a routine for this loop. A routine
+already in the template stays paused unless the user turns it on.
+
+Keep the template's existing approval rules. Silence is not a yes.
+
 ## Required sections
 
 Fill every one of these before you show the completed template. `None.` and
@@ -171,9 +226,10 @@ Fill every one of these before you show the completed template. `None.` and
 them.
 
 Name, title, one-line job, Bot, Anti-jobs (including inherited limits
-dropped), Standing instructions, First run, Later runs, Work steps,
-Routines, Safety, Output, Start, Platform adaptation. Approaches is filled
-only for a large, costly, stuck, or copied request, and deleted otherwise.
+dropped), Standing instructions (including Corrections), First run, Later
+runs, Work steps, Routines, Safety, Output, Start, Platform adaptation.
+Approaches is filled only for a large, costly, stuck, or copied request,
+and deleted otherwise.
 
 ## Start
 
