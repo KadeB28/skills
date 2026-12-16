@@ -18,7 +18,8 @@ const CODE = /\.([jt]sx|swift|kt|dart)$/i;
 const COPY = {
   "leaked internals": [
     /(?<![.\w])(embeddings?|chunks?|LLMs?|JSON|SQL|slug|cron|payload|schema|metadata|database|back-?end|front-?end|client-side|server-side|endpoints?|localhost|env(?:ironment)? var(?:iable)?s?|stack trace|status code|WebAssembly|Redis|Postgres\w*|MySQL|MongoDB|Docker|Kubernetes)\b/gi,
-    /\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b/g, // names like CACHE_URL
+    /\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b|(?<![\w/.@"'[(,-])[a-z]+(?:_[a-z0-9]+)+\b(?![/.(-])/g, // names like CACHE_URL and order_id
+    /\berror:? \d{3}\b/gi,
   ],
   hype: [/\b(elevate|supercharge|unleash|streamline|empower|unlock|seamless(?:ly)?|effortless(?:ly)?|cutting-edge|next-gen(?:eration)?|intuitive|not just|more than just)\b/gi],
   "emoji or sparkle": [/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu],
