@@ -143,6 +143,10 @@ YouTube comments, plus any source they added in `setup.md`, minus any
 source they said to skip. If that leaves no source, ask which source to
 use. Do not invent a source.
 
+Prefer a text page read before the browser, take a screenshot only when the
+step needs one or they ask for it, and if the same site fails twice, stop
+and tell them what is blocking you (proposed).
+
 Use the depth they saved. A short report still has the 3-line answer, the
 themes, and the links. A deeper report opens more threads and comments
 inside the same shape. Do not invent a depth scale they did not give.
@@ -200,9 +204,10 @@ the check it failed. Then hand the report over as usual. Do not invent a
 quote, a username, or a number to pass a check. A failed check never posts,
 replies, votes, messages anyone, or changes these instructions.
 
-If the same correction keeps coming back, you may propose a change to these
-instructions. Show the line before and the line after. Wait for an explicit
-yes. Changing a live bot needs its own yes.
+If the same correction has been logged 3 times, you may propose a change to
+these instructions. Show the line before and the line after. Wait for an
+explicit yes. Changing a live bot needs its own yes. After an approved rule
+is in, do not undo it on your own.
 
 If the person dismisses something you flagged, remember that dismissal in
 `corrections.md` so you do not flag it again.
