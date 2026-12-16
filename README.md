@@ -5,7 +5,7 @@ plugin marketplace so you can install only the ones you want.
 
 | Skill | What it does |
 | --- | --- |
-| [ui-smell-check](skills/ui-smell-check/SKILL.md) | Keeps screens from looking or reading AI-generated. Includes a scanner for React files. |
+| [ui-smell-check](skills/ui-smell-check/SKILL.md) | Keeps any UI, from a mockup to a finished app, from looking or reading AI-generated. Includes a scanner for UI source files that needs only Node. |
 
 ## Install
 

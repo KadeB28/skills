@@ -1,25 +1,36 @@
-// Lists UI smell CANDIDATES in React files. Hits never change the exit code: each
-// one needs a person's (or agent's) judgment, so this is not a gate. It exits 1
-// only when it cannot run. Run it from the root of the project being checked:
+// Lists UI smell CANDIDATES in the source of any UI. It reads text patterns, not
+// a full parse, so expect some false hits and some misses. Hits never change the
+// exit code: each one needs a person's (or agent's) judgment, so this is not a
+// gate. It exits 1 only when it cannot run. Needs Node and nothing else:
 //   node scan.cjs [--base <ref>] [files or folders...]
-// With no paths it scans .tsx and .jsx files changed since the default branch.
-// A .ts or .js file is scanned only when named directly.
+// With no paths it scans UI files changed since the repository's default branch.
+// Any text file can be scanned by naming it.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
 const TERMS_FILE = ".ui-smell-terms";
-const TEXT = {
+const MARKUP = /\.(html?|vue|svelte|astro|php|erb|ejs|hbs|handlebars|mustache|njk|twig|liquid|jinja2?|j2|cshtml|razor|heex|xaml|axaml|svg|mdx?)$/i;
+const STYLE = /\.(css|scss|sass|less)$/i;
+const CODE = /\.([jt]sx|swift|kt|dart)$/i;
+
+// Checked only in words a person would read.
+const COPY = {
   "leaked internals": [
-    /(?<!\.)\b(embeddings?|chunks?|LLMs?|JSON|SQL|slug|cron|payload|pipeline|schema|metadata|database|back-?end|front-?end|client-side|server-side|endpoints?|localhost|env(?:ironment)? var(?:iable)?s?|synthesi[sz]\w*|retriev(?:e|ed|al)|in DB)\b/i,
-    /\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b/, // names like CACHE_URL
+    /(?<![.\w])(embeddings?|chunks?|LLMs?|JSON|SQL|slug|cron|payload|schema|metadata|database|back-?end|front-?end|client-side|server-side|endpoints?|localhost|env(?:ironment)? var(?:iable)?s?|stack trace|status code|WebAssembly|Redis|Postgres\w*|MySQL|MongoDB|Docker|Kubernetes)\b/gi,
+    /\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b/g, // names like CACHE_URL
   ],
-  hype: [/\b(elevate|supercharge|unleash|streamline|empower|unlock|seamless(?:ly)?|effortless(?:ly)?|cutting-edge|intuitive|not just|more than just)\b/i],
-  "emoji or sparkle": [/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u],
+  hype: [/\b(elevate|supercharge|unleash|streamline|empower|unlock|seamless(?:ly)?|effortless(?:ly)?|cutting-edge|next-gen(?:eration)?|intuitive|not just|more than just)\b/gi],
+  "emoji or sparkle": [/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu],
 };
-const CLASS = {
-  motion: /\banimate-(pulse|ping|bounce)\b/,
-  "gradient or blur": /\b(bg-gradient-to-\w+|bg-(?:linear|radial|conic)\b\S*|(?:linear|radial|conic)-gradient\(|backdrop-blur\S*|blur-[23]xl)/,
+// Checked everywhere except comments.
+const LOOK = {
+  motion: [/\banimate-(?:pulse|ping|bounce)\b/g, /\banimation(?:-iteration-count)?:[^;{}]*\binfinite\b/g, /\brepeatForever\b/g],
+  "gradient, glow or blur": [
+    /\bbg-gradient-to-\w+|\bbg-(?:linear|radial|conic)-[\w[\]()/.-]+|\bbackdrop-blur\b[\w-]*|\bblur-[23]xl\b/g,
+    /\b(?:linear|radial|conic)-gradient\(|\b(?:Linear|Radial|Angular|Sweep)Gradient\(|\bbackdrop-filter:|\bBackdropFilter\(|\bblur\(\d|\.ultraThinMaterial\b/gi,
+  ],
+  "default look": [/\b(?:from|via|to|bg)-(?:indigo|violet|purple|fuchsia)-\d+|#6366f1\b|#8b5cf6\b|\b(?:Fraunces|Playfair|Cormorant)\b/gi],
 };
 
 function stop(message) {
@@ -38,21 +49,23 @@ function tryGit(...args) {
 }
 const isCommit = (ref) => !ref.startsWith("-") && tryGit("rev-parse", "--verify", "--quiet", `${ref}^{commit}`) !== "";
 
-const isSkipped = (p) => /(^|[\\/])(node_modules|dist|__tests__|\.[^.\\/][^\\/]*)([\\/]|$)/.test(p) || /\.(test|spec)\.\w+$/.test(p);
-const isScreen = (p) => /\.[jt]sx$/.test(p) && !isSkipped(p);
+// Folder scans leave out dependencies, build output, tests and documentation.
+const isSkipped = (p) =>
+  /(^|[\\/])(node_modules|vendor|Pods|dist|coverage|__tests__|\.[^.\\/][^\\/]*)([\\/]|$)/.test(p) || /\.(test|spec|min)\.\w+$/.test(p) || /\.(svg|mdx?)$/i.test(p);
+const isUi = (p) => (MARKUP.test(p) || STYLE.test(p) || CODE.test(p)) && !isSkipped(p);
 
 function walk(dir, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory() && !isSkipped(e.name)) walk(p, out);
-    else if (e.isFile() && isScreen(e.name)) out.push(p);
+    else if (e.isFile() && isUi(e.name)) out.push(p);
   }
   return out;
 }
 function named(p) {
   if (!fs.existsSync(p)) stop(`No such file or folder: ${p}`);
   if (fs.statSync(p).isDirectory()) return walk(p, []);
-  if (!/\.[cm]?[jt]sx?$/.test(p)) stop(`Cannot read ${p}: this scanner only reads JavaScript and TypeScript files.`);
+  if (fs.readFileSync(p).subarray(0, 8000).includes(0) || /\.pdf$/i.test(p)) stop(`${p} is not a text file. Look at it and check it by eye.`);
   return [p];
 }
 function changed(base) {
@@ -61,31 +74,81 @@ function changed(base) {
   base ??= [tryGit("rev-parse", "--abbrev-ref", "origin/HEAD"), "origin/main", "origin/master", "main", "master"].find((r) => r && isCommit(r));
   // Compare with where this branch left the base, so other people's later work is not listed.
   const from = base ? tryGit("merge-base", "HEAD", base) || base : "HEAD";
-  console.log(base ? `Comparing with ${base}.` : "No default branch found, so comparing with the last commit. Use --base <ref> to choose.");
   if (!isCommit(from)) stop("This repository has no commits yet, so pass the files or folders to scan.");
+  console.log(base ? `Comparing with ${base}.` : "No default branch found, so comparing with the last commit. Use --base <ref> to choose.");
   // --relative keeps both lists relative to this folder.
   return [
     ...git("diff", "--name-only", "--diff-filter=d", "--relative", "-z", from, "--").split("\0"),
     ...git("ls-files", "--others", "--exclude-standard", "-z").split("\0"),
-  ].filter((p) => p && isScreen(p));
-}
-function loadTypeScript(files) {
-  const from = [process.cwd(), ...new Set(files.map((f) => path.dirname(path.resolve(f))))];
-  let found;
-  try {
-    found = require.resolve("typescript", { paths: from });
-  } catch {
-    stop("This scanner uses the project's own typescript package and could not find it. Run it from the project root after installing dependencies, or add typescript as a dev dependency.");
-  }
-  const ts = require(found);
-  if (typeof ts.createSourceFile !== "function") stop(`The typescript package at ${found} (version ${ts.version}) has no JavaScript parser API, which this scanner needs.`);
-  return ts;
+  ].filter((p) => p && isUi(p));
 }
 function projectTerms() {
   if (!fs.existsSync(TERMS_FILE)) return [];
   const terms = fs.readFileSync(TERMS_FILE, "utf8").split(/\r?\n/).map((l) => l.replace(/#.*/, "").trim()).filter(Boolean);
   const source = terms.map((t) => t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "\\w*")).join("|");
-  return terms.length ? [new RegExp(`(?<!\\w)(${source})(?!\\w)`, "i")] : [];
+  return terms.length ? [new RegExp(`(?<!\\w)(${source})(?!\\w)`, "gi")] : [];
+}
+
+// Every step below swaps text for spaces of the same length, so offsets still
+// point at the right line.
+const blank = (s) => s.replace(/[^\n]/g, " ");
+const MARKUP_COMMENT = /<!--[\s\S]*?-->|\{\{!--[\s\S]*?--\}\}|\{\{--[\s\S]*?--\}\}|<%#[\s\S]*?%>|\{#[\s\S]*?#\}/g;
+const CODE_COMMENT = /(?<=^|[\s{(;,])(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g;
+const CONSOLE = /\bconsole\.\w+\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g; // for developers, not on screen
+const STRING = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/g;
+const LOOKS_LIKE_CODE =
+  /=|;\s*(\n|$)|\.\.\.\(|\.\w+\(|\(\s*$|\)\)|^\s*\w+\)\s*$|\bfunction \w+\(|^\s*(?:[):?&|\]]|,\s*\w+:|(?:const|let|var|return|function|import|export|else|case|type|interface|async|await|if|for)\b\s*\w*\s*[({:])/;
+
+const codeOnly = (s) => s.replace(CODE_COMMENT, blank).replace(CONSOLE, blank);
+// Returns [offset, text] for each piece of the source that a person could read.
+function copyInCode(s, at) {
+  const out = [];
+  for (const m of s.matchAll(STRING)) {
+    const t = m[0].slice(1, -1).replace(/\$\{[^{}]*\}/g, blank);
+    // A string with no space is a key or an id, not copy.
+    if (/\S\s+\S/.test(t) && !LOOKS_LIKE_CODE.test(t)) out.push([at + m.index + 1, t]);
+  }
+  for (const m of s.matchAll(/(?<=[>}])[^<>{}]+(?=[<{])/g)) {
+    const t = m[0].replace(/&#?\w+;/g, blank);
+    if (!LOOKS_LIKE_CODE.test(t)) out.push([at + m.index, t]);
+  }
+  return out;
+}
+function copyInMarkup(s, at) {
+  const out = [];
+  for (const m of s.matchAll(/<[a-z!?%/][^<>]*>/gi))
+    for (const a of m[0].matchAll(/(?<![\w-])(?:title|alt|placeholder|label|value|text|content|header|aria-[a-z]+)\s*=\s*("[^"]*"|'[^']*')/gi))
+      out.push([at + m.index + a.index + a[0].length - a[1].length, a[1]]);
+  // Cut the rest into runs of text between tags and {expressions}, keeping strings inside the expressions.
+  const cut = (x) => "\0".repeat(x.length);
+  const text = s.replace(/<[a-z!?%/][^<>]*>/gi, cut).replace(/\{%[\s\S]*?%\}/g, cut).replace(/\{\{[\s\S]*?\}\}|\{[^{}]*\}/g, (x, index) => {
+    out.push(...copyInCode(x, at + index));
+    return cut(x);
+  });
+  for (const m of text.matchAll(/[^\0]+/g)) out.push([at + m.index, m[0]]);
+  return out;
+}
+function read(file) {
+  let src = fs.readFileSync(file, "utf8");
+  if (STYLE.test(file)) return { src: src.replace(CODE_COMMENT, blank), copy: [] };
+  if (!MARKUP.test(file)) {
+    src = codeOnly(src);
+    return { src, copy: copyInCode(src, 0) };
+  }
+  const copy = [];
+  src = src.replace(MARKUP_COMMENT, blank);
+  // The front matter of an Astro component is code.
+  const parts = /(<(script|style)\b[^>]*>)([\s\S]*?)(?=<\/\2>)|(?<![\s\S])(---\r?\n)()([\s\S]*?)(?=\n---)/gi;
+  let rest = src;
+  src = src.replace(parts, (all, open, kind, body, fence, _, front, index) => {
+    const start = index + (open ?? fence).length;
+    const clean = kind?.toLowerCase() === "style" ? body.replace(CODE_COMMENT, blank) : codeOnly(body ?? front);
+    if (kind?.toLowerCase() !== "style") copy.push(...copyInCode(clean, start));
+    rest = rest.slice(0, start) + blank(clean) + rest.slice(start + clean.length);
+    return (open ?? fence) + clean;
+  });
+  copy.push(...copyInMarkup(rest, 0));
+  return { src, copy };
 }
 
 const args = process.argv.slice(2);
@@ -101,48 +164,36 @@ if (base && args.length) stop("Use --base or name files, not both.");
 
 const files = [...new Set(args.length ? args.flatMap(named) : changed(base))];
 if (!files.length) {
-  console.log("No .tsx or .jsx files to scan. Pass files or folders to choose some.");
+  console.log("No UI files to scan. Pass files or folders to choose some.");
   process.exit(0);
 }
-const ts = loadTypeScript(files);
-TEXT["leaked internals"].push(...projectTerms());
+COPY["leaked internals"].push(...projectTerms());
 
 const hits = {};
-const add = (smell, where, text) => (hits[smell] ??= []).push(`  ${where}  ${text}`);
-const around = (t, i) => (i > 100 ? "..." : "") + t.slice(i > 100 ? i - 60 : 0).slice(0, 150);
-const plain = (n) => n.getText().replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 70);
-const tag = (n) => n.openingElement.tagName.getText();
-const KIND = { ".ts": ts.ScriptKind.TS, ".mts": ts.ScriptKind.TS, ".cts": ts.ScriptKind.TS, ".tsx": ts.ScriptKind.TSX };
-
+const squash = (s) => s.replace(/\s+/g, " ").trim();
 for (const file of files) {
-  const sf = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, KIND[path.extname(file)] ?? ts.ScriptKind.JSX);
-  const at = (n) => `${file.replace(/\\/g, "/")}:${sf.getLineAndCharacterOfPosition(n.getStart()).line + 1}`;
-  const visit = (n) => {
-    if (ts.isImportDeclaration(n)) return;
-    if (ts.isCallExpression(n) && /^console\./.test(n.expression.getText())) return; // for developers, not on screen
-    const isString = ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n);
-    if (ts.isJsxText(n) || isString) {
-      const t = (ts.isJsxText(n) ? n.getText() : n.text).replace(/\s+/g, " ").trim();
-      // A string literal with no space is a key or an id, not copy.
-      if (ts.isJsxText(n) || t.includes(" "))
-        for (const k in TEXT) {
-          const m = TEXT[k].map((re) => re.exec(t)).find(Boolean);
-          if (m) add(k, at(n), around(t, m.index));
-        }
-      if (isString) for (const k in CLASS) if (CLASS[k].test(t)) add(k, at(n), t.match(CLASS[k])[0]);
-    }
-    if (ts.isJsxElement(n)) {
-      const kids = n.children.filter(ts.isJsxElement);
-      kids.forEach((k, i) => {
-        const prev = kids[i - 1];
-        if (!prev || !/^h[1-3]$/.test(tag(k))) return;
-        const isKicker = /eyebrow|kicker|overline/i.test(tag(prev)) || /\b(uppercase|eyebrow|kicker|overline)\b/i.test(prev.openingElement.attributes.getText());
-        if (isKicker) add("kicker over heading", at(prev), `[${plain(prev)}] over [${plain(k)}]`);
-      });
-    }
-    ts.forEachChild(n, visit);
+  const { src, copy } = read(file);
+  const lineAt = (i) => src.slice(0, i).split("\n").length;
+  const seen = new Set();
+  const found = [];
+  const add = (smell, i, text) => {
+    const key = `${smell}:${lineAt(i)}`;
+    if (seen.has(key)) return; // one hit per smell per line
+    seen.add(key);
+    found.push([smell, i, `  ${file.replace(/\\/g, "/")}:${lineAt(i)}  ${text}`]);
   };
-  visit(sf);
+  for (const [start, t] of copy)
+    for (const k in COPY) for (const re of COPY[k]) for (const m of t.matchAll(re)) add(k, start + m.index, squash(t.slice(Math.max(0, m.index - 70), m.index + 80)));
+  for (const k in LOOK) for (const re of LOOK[k]) for (const m of src.matchAll(re)) add(k, m.index, squash(m[0]).slice(0, 80));
+
+  // A label sitting directly above a heading: uppercase by class, by this file's CSS, or as typed.
+  const upper = [...src.matchAll(/\.([\w-]+)[^{}]*\{[^{}]*text-transform:\s*uppercase/g)].map((m) => m[1]);
+  const isKicker = new RegExp(`(?<![\\w-])(?:${["uppercase", "eyebrow", "kicker", "overline", ...upper].join("|")})(?![\\w-])`, "i");
+  for (const m of src.matchAll(/<([a-z][\w.-]*)\b([^<>]*)>((?:(?!<\/?\1\b|<h[1-6]\b)[\s\S]){1,200}?)<\/\1>\s*<(h[1-3])\b[^<>]*>([\s\S]{1,300}?)<\/\4>/gi)) {
+    const label = squash(m[3].replace(/<[^>]+>/g, ""));
+    if (isKicker.test(m[1] + " " + m[2]) || /^[^a-z{}]*[A-Z]{3}[^a-z{}]*$/.test(label)) add("kicker over heading", m.index, `[${label}] over [${squash(m[5].replace(/<[^>]+>/g, "")).slice(0, 70)}]`);
+  }
+  for (const [smell, , line] of found.sort((x, y) => x[1] - y[1])) (hits[smell] ??= []).push(line);
 }
 
 console.log(`Scanned ${files.length} file(s).`);

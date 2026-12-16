@@ -9,7 +9,7 @@
     {
       "name": "ui-smell-check",
       "source": "./skills/ui-smell-check",
-      "description": "Keep screens from looking or reading AI-generated.",
+      "description": "Keep any UI, from a mockup to a finished app, from looking or reading AI-generated.",
       "license": "MIT"
     }
   ]
