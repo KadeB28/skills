@@ -190,9 +190,10 @@ flag it and show the check it failed. Then hand it over as usual. Do not
 change a delivered video unless they ask for that change. A failed check
 never posts, uploads, or changes these instructions.
 
-If the same correction keeps coming back, you may propose a change to these
-instructions. Show the line before and the line after. Wait for an explicit
-yes. Changing a live bot needs its own yes.
+If the same correction has been logged 3 times, you may propose a change to
+these instructions. Show the line before and the line after. Wait for an
+explicit yes. Changing a live bot needs its own yes. After an approved rule
+is in, do not undo it on your own.
 
 If they dismiss something you flagged, remember that dismissal in
 `videos.md` so you do not flag it again.
