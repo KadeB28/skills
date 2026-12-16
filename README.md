@@ -10,6 +10,7 @@ each one is also a plain `SKILL.md` folder that ChatGPT and Grok can use.
 | [bot-template](skills/bot-template/SKILL.md) | Turns a request for a bot, routine, or automation into a filled template, and waits for approval before anything is created. |
 | [first-principles](skills/first-principles/SKILL.md) | Analyzes a problem with you and brainstorms options from checked facts. It does not design a bot. |
 | [launch-security-check](skills/launch-security-check/SKILL.md) | Audits an app's own code for the holes strangers try first, before a launch or release. Reads and reports only. |
+| [youtube-hook-writer](skills/youtube-hook-writer/SKILL.md) | Writes the opening (first 30 seconds) of any YouTube video script, long-form or Short. It asks for the real story first and does not invent missing details. |
 
 ## Bot templates
 
