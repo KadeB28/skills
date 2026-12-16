@@ -20,6 +20,7 @@ folder creates or runs a bot.
 | --- | --- |
 | [Ghost](bots/ghost/template.md) | Finds people-search and data-broker listings of you, prepares each site's free opt-out, and submits only the batches you approve. |
 | [Bot Builder](bots/bot-builder/template.md) | Turns a task you want off your plate into a template for one job, and waits for you to approve it before anything is created. |
+| [Animator](bots/animator/template.md) | Turns an idea into a short multi-scene animated video with motion graphics and music, and leaves posting and uploading to you. |
 
 ## Install in Claude Code
 
