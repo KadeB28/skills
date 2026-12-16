@@ -10,6 +10,16 @@ each one is also a plain `SKILL.md` folder that ChatGPT and Grok can use.
 | [bot-template](skills/bot-template/SKILL.md) | Turns a request for a bot, routine, or automation into a filled template, and waits for approval before anything is created. |
 | [first-principles](skills/first-principles/SKILL.md) | Analyzes a problem with you and brainstorms options from checked facts. It does not design a bot. |
 
+## Bot templates
+
+Finished bot templates, written with the bot-template skill. Each one is a
+set of instructions you review and then set up yourself. Nothing in this
+folder creates or runs a bot.
+
+| Bot template | What it does |
+| --- | --- |
+| [Ghost](bots/ghost/template.md) | Finds people-search and data-broker listings of you, prepares each site's free opt-out, and submits only the batches you approve. |
+
 ## Install in Claude Code
 
 Add this repo once, then install a skill by name:
@@ -67,6 +77,12 @@ skill's `SKILL.md`.
 - The `ui-smell-check` scanner needs Node. Where Node is missing, the skill checks
   by eye instead.
 - To update, replace the installed folder with the new one.
+
+## Add a bot template
+
+1. Create `bots/<name>/template.md`, filled in the shape of
+   [skills/bot-template/template.md](skills/bot-template/template.md).
+2. Add a row to the Bot templates table above.
 
 ## Add a skill
 

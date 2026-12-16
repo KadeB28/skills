@@ -7,6 +7,10 @@ scrubber) into this skill's form. Use it to see the shape.
 It is an example only. Do not create this bot, and do not publish this file
 as its own template.
 
+The published bot template revised from this example is
+[bots/ghost/template.md](../../../bots/ghost/template.md). This example shows
+the shape of a filled template. The published file is the one to set up from.
+
 The card's Monday re-check is the routine it said to create disabled, so
 that routine starts paused. The Sunday summary is a separate routine. The
 card gives it a day and does not say to turn it on, so it stays paused too,
