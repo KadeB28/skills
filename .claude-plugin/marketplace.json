@@ -11,6 +11,12 @@
       "source": "./skills/ui-smell-check",
       "description": "Keep any UI, from a mockup to a finished app, from looking or reading AI-generated.",
       "license": "MIT"
+    },
+    {
+      "name": "bot-template",
+      "source": "./skills/bot-template",
+      "description": "Interview the user and fill a template for a bot, routine, or automation before anything is created.",
+      "license": "MIT"
     }
   ]
 }

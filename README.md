@@ -7,6 +7,7 @@ each one is also a plain `SKILL.md` folder that ChatGPT and Grok can use.
 | Skill | What it does |
 | --- | --- |
 | [ui-smell-check](skills/ui-smell-check/SKILL.md) | Keeps any UI, from a mockup to a finished app, from looking or reading AI-generated. Includes a scanner for UI source files that needs only Node. |
+| [bot-template](skills/bot-template/SKILL.md) | Turns a request for a bot, routine, or automation into a filled template, and waits for approval before anything is created. |
 
 ## Install in Claude Code
 
@@ -15,16 +16,18 @@ Add this repo once, then install a skill by name:
 ```
 /plugin marketplace add KadeB28/skills
 /plugin install ui-smell-check@kade-skills
+/plugin install bot-template@kade-skills
 ```
 
-Claude uses the skill when it fits the work. To run it yourself, type
-`/ui-smell-check:ui-smell-check`.
+Claude uses a skill when it fits the work. To run one yourself, type
+`/ui-smell-check:ui-smell-check` or `/bot-template:bot-template`.
 
 To get the latest version, run these in a terminal and restart Claude Code:
 
 ```
 claude plugin marketplace update kade-skills
 claude plugin update ui-smell-check@kade-skills
+claude plugin update bot-template@kade-skills
 ```
 
 ## Install in ChatGPT
@@ -33,6 +36,7 @@ claude plugin update ui-smell-check@kade-skills
 
 ```
 $skill-installer install https://github.com/KadeB28/skills/tree/main/skills/ui-smell-check
+$skill-installer install https://github.com/KadeB28/skills/tree/main/skills/bot-template
 ```
 
 **Web.** [Uploading skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
@@ -42,8 +46,9 @@ computer, and choose the skill from the `skills` folder.
 
 ## Install in Grok
 
-**Grok Build.** Download this repo and copy `skills/ui-smell-check` into
-`~/.grok/skills/` for every project, or `.grok/skills/` inside one project.
+**Grok Build.** Download this repo and copy a skill folder, such as
+`skills/ui-smell-check` or `skills/bot-template`, into `~/.grok/skills/`
+for every project, or `.grok/skills/` inside one project.
 
 **Grok app and website.** You can
 [create a skill from a file](https://x.ai/news/grok-skills). Start with the
