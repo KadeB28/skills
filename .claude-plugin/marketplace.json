@@ -29,6 +29,24 @@
       "source": "./skills/launch-security-check",
       "description": "Audit an app's own code for the holes strangers try first, before a launch or release.",
       "license": "MIT"
+    },
+    {
+      "name": "visit-notes",
+      "source": "./skills/visit-notes",
+      "description": "Turn a client or prospect visit debrief into structured notes, reminders, and a recap draft.",
+      "license": "MIT"
+    },
+    {
+      "name": "running-late",
+      "source": "./skills/running-late",
+      "description": "When the user is running late, find the next event, work out an ETA, and draft a short heads-up.",
+      "license": "MIT"
+    },
+    {
+      "name": "fix-it",
+      "source": "./skills/fix-it",
+      "description": "Walk through a repair for a broken appliance, tool, vehicle, or piece of equipment, safety first.",
+      "license": "MIT"
     }
   ]
 }

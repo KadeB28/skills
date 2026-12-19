@@ -11,6 +11,9 @@ each one is also a plain `SKILL.md` folder that ChatGPT and Grok can use.
 | [first-principles](skills/first-principles/SKILL.md) | Analyzes a problem with you and brainstorms options from checked facts. It does not design a bot. |
 | [launch-security-check](skills/launch-security-check/SKILL.md) | Audits an app's own code for the holes strangers try first, before a launch or release. Reads and reports only. |
 | [youtube-hook-writer](skills/youtube-hook-writer/SKILL.md) | Writes the opening (first 30 seconds) of any YouTube video script, long-form or Short. It asks for the real story first and does not invent missing details. |
+| [visit-notes](skills/visit-notes/SKILL.md) | Turns a spoken or typed debrief of a client or prospect meeting into structured notes. Logs them to Close CRM, Outlook Calendar, and Outlook Drafts when those apps are connected, and never sends the recap. |
+| [running-late](skills/running-late/SKILL.md) | When the user is running late, checks the next calendar event, works out an ETA, and drafts a short heads-up. Never sends it. |
+| [fix-it](skills/fix-it/SKILL.md) | Walks through a repair for a broken appliance, tool, vehicle, or piece of equipment. Reads the exact make and model, starts with a safety check, and goes one step at a time. |
 
 ## Bot templates
 
@@ -37,12 +40,17 @@ Add this repo once, then install a skill by name:
 /plugin install bot-template@kade-skills
 /plugin install first-principles@kade-skills
 /plugin install launch-security-check@kade-skills
+/plugin install visit-notes@kade-skills
+/plugin install running-late@kade-skills
+/plugin install fix-it@kade-skills
 ```
 
 Claude uses a skill when it fits the work. To run one yourself, type
 `/ui-smell-check:ui-smell-check`, `/bot-template:bot-template`,
-`/first-principles:first-principles`, or
-`/launch-security-check:launch-security-check`.
+`/first-principles:first-principles`,
+`/launch-security-check:launch-security-check`,
+`/visit-notes:visit-notes`, `/running-late:running-late`, or
+`/fix-it:fix-it`.
 
 To get the latest version, run these in a terminal and restart Claude Code:
 
@@ -52,6 +60,9 @@ claude plugin update ui-smell-check@kade-skills
 claude plugin update bot-template@kade-skills
 claude plugin update first-principles@kade-skills
 claude plugin update launch-security-check@kade-skills
+claude plugin update visit-notes@kade-skills
+claude plugin update running-late@kade-skills
+claude plugin update fix-it@kade-skills
 ```
 
 ## Install in ChatGPT
@@ -63,6 +74,9 @@ $skill-installer install https://github.com/KadeB28/skills/tree/main/skills/ui-s
 $skill-installer install https://github.com/KadeB28/skills/tree/main/skills/bot-template
 $skill-installer install https://github.com/KadeB28/skills/tree/main/skills/first-principles
 $skill-installer install https://github.com/KadeB28/skills/tree/main/skills/launch-security-check
+$skill-installer install https://github.com/KadeB28/skills/tree/main/skills/visit-notes
+$skill-installer install https://github.com/KadeB28/skills/tree/main/skills/running-late
+$skill-installer install https://github.com/KadeB28/skills/tree/main/skills/fix-it
 ```
 
 **Web.** [Uploading skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
@@ -73,8 +87,9 @@ computer, and choose the skill from the `skills` folder.
 ## Install in Grok
 
 **Grok Build.** Download this repo and copy a skill folder, such as
-`skills/ui-smell-check`, `skills/bot-template`, `skills/first-principles`, or
-`skills/launch-security-check`, into `~/.grok/skills/` for every project, or `.grok/skills/` inside one
+`skills/ui-smell-check`, `skills/bot-template`, `skills/first-principles`,
+`skills/launch-security-check`, `skills/visit-notes`, `skills/running-late`,
+or `skills/fix-it`, into `~/.grok/skills/` for every project, or `.grok/skills/` inside one
 project.
 
 **Grok app and website.** You can
