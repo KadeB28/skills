@@ -47,6 +47,12 @@
       "source": "./skills/fix-it",
       "description": "Walk through a repair for a broken appliance, tool, vehicle, or piece of equipment, safety first.",
       "license": "MIT"
+    },
+    {
+      "name": "web-design-taste",
+      "source": "./skills/web-design-taste",
+      "description": "Make a website, landing page, mockup, or app UI look made for this specific business instead of generic AI output.",
+      "license": "MIT"
     }
   ]
 }
