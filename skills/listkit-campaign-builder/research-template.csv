@@ -1,0 +1,2 @@
+company_name,domain,email,email_check,state,lead_grade,query_run,query_source,data_date,prospect_position,top1_name,top1_domain,monthly_volume,site_issue,site_issue_source,other_fact,other_fact_source,notes
+Example Shop,example-shop.com,owner@example-shop.com,"ListKit best grade",MO,A,"PATTERN ONLY: <service> <city>",semrush keyword organic results (us),2026-12-17,not in top 100,"<real #1 business>","<real #1 domain>",<number>,"no mobile layout",text read of homepage,,,

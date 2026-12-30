@@ -53,6 +53,12 @@
       "source": "./skills/web-design-taste",
       "description": "Make a website, landing page, mockup, or app UI look made for this specific business instead of generic AI output.",
       "license": "MIT"
+    },
+    {
+      "name": "listkit-campaign-builder",
+      "source": "./skills/listkit-campaign-builder",
+      "description": "Build, test, launch, and refill an evergreen ListKit cold email campaign with sourced per-lead research and a variables-only sequence.",
+      "license": "MIT"
     }
   ]
 }
